@@ -69,7 +69,16 @@ example : (¬ ∃ x, p x) ↔ (∀ x, ¬ p x) :=
         (fun w : α =>
           fun hpw : p w =>
             (h w) hpw))
-example : (¬ ∀ x, p x) ↔ (∃ x, ¬ p x) := sorry
+example : (¬ ∀ x, p x) ↔ (∃ x, ¬ p x) := 
+  Iff.intro
+    (fun hn =>
+      byContradiction 
+        (fun hne =>
+          hn fun x =>
+            byContradiction 
+              (fun hx =>
+                hne ⟨x, hx⟩)))
+    (fun ⟨w, hw⟩ => fun h => hw (h w))
 
 example : (∀ x, p x → r) ↔ (∃ x, p x) → r := sorry
 example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r := sorry
