@@ -80,6 +80,13 @@ example : (¬ ∀ x, p x) ↔ (∃ x, ¬ p x) :=
                 hne ⟨x, hx⟩)))
     (fun ⟨w, hw⟩ => fun h => hw (h w))
 
-example : (∀ x, p x → r) ↔ (∃ x, p x) → r := sorry
+example : (∀ x, p x → r) ↔ (∃ x, p x) → r :=
+  Iff.intro
+    (fun h =>
+      fun he : ∃ x, p x =>
+        let ⟨ w, hw ⟩ := he
+        h w hw)
+    (fun he =>
+      fun w : α =>)
 example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r := sorry
 example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := sorry
