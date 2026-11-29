@@ -87,6 +87,9 @@ example : (∀ x, p x → r) ↔ (∃ x, p x) → r :=
         let ⟨ w, hw ⟩ := he
         h w hw)
     (fun he =>
-      fun w : α =>)
+      fun w : α =>
+        fun hw : p w =>
+          he ⟨ w, hw ⟩)
+          
 example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r := sorry
 example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := sorry
