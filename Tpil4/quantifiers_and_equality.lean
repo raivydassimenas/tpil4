@@ -91,5 +91,12 @@ example : (∀ x, p x → r) ↔ (∃ x, p x) → r :=
         fun hw : p w =>
           he ⟨ w, hw ⟩)
           
-example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r := sorry
+example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r :=
+  Iff.intro
+    (fun he =>
+      let ⟨ w, hw ⟩ := he
+      Or.elim (em (p w))
+        (fun hpw => fun _ => hw hpw)
+        (fun hnpw => fun hapx : ∀ x, p x => absurd (hapx w) hnpw))
+    ()
 example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := sorry
