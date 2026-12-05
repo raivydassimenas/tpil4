@@ -98,5 +98,8 @@ example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r :=
       Or.elim (em (p w))
         (fun hpw => fun _ => hw hpw)
         (fun hnpw => fun hapx : ∀ x, p x => absurd (hapx w) hnpw))
-    (sorry)
+    (fun ha =>
+      byContradiction
+        (fun hne =>
+          hne ⟨ a, fun _ => ⟩))
 example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := sorry
