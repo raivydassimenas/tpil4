@@ -106,4 +106,9 @@ example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r :=
               byContradiction
                 (fun hnpx : ¬ p x =>
                   hne ⟨ x, fun hpx => absurd hpx hnpx⟩))⟩))
-example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) := sorry
+example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) :=
+  Iff.intro
+    (fun he =>
+      match he with
+        | ⟨ w, hw ⟩ => fun hr => ⟨ w, hw hr ⟩)
+    (sorry)
