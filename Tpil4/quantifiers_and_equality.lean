@@ -111,4 +111,9 @@ example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) :=
     (fun he =>
       match he with
         | ⟨ w, hw ⟩ => fun hr => ⟨ w, hw hr ⟩)
-    (sorry)
+    (fun hre =>
+        Or.elim (em r)
+        (fun hr => 
+          let ⟨ a, hpa ⟩ := hre hr
+          ⟨ a, fun _ => hpa ⟩ )
+        (fun hnr => ⟨ a, fun hr => absurd hr hnr ⟩ ))
